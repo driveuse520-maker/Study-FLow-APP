@@ -1,0 +1,60 @@
+.notes-tabs { display: flex; gap: 6px; margin-bottom: 20px; background: var(--surface-3); padding: 4px; border-radius: var(--radius-full); width: fit-content; }
+.tab-btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 16px;
+  border: none; background: transparent;
+  color: var(--text-faint);
+  border-radius: var(--radius-full);
+  font-size: 13px; font-weight: 500;
+  cursor: pointer;
+}
+.tab-active { background: var(--surface); color: var(--amber); }
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.note-form { padding: 18px; display: flex; flex-direction: column; gap: 10px; position: sticky; top: 20px; }
+
+.note-list { display: flex; flex-direction: column; gap: 10px; }
+.note-card { padding: 16px; }
+.note-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.note-card-head h4 { font-size: 14px; }
+.note-body { font-size: 13px; color: var(--text-dim); margin-top: 8px; line-height: 1.6; white-space: pre-wrap; }
+.note-tags { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+
+.notes-empty {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 48px 20px; text-align: center; color: var(--text-faint);
+}
+.notes-empty p { font-size: 13px; max-width: 240px; }
+
+/* Flashcard study mode */
+.study-mode { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; align-items: center; }
+.study-top { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+
+.flip-card-wrap { width: 100%; height: 260px; perspective: 1400px; cursor: pointer; }
+.flip-card { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.flip-face {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px;
+  backface-visibility: hidden;
+  padding: 32px;
+  text-align: center;
+}
+.flip-front { }
+.flip-back { transform: rotateY(180deg); }
+.flip-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--amber); font-weight: 600; }
+.flip-face p { font-size: 18px; line-height: 1.5; }
+.flip-hint { font-size: 11px; color: var(--text-faint); position: absolute; bottom: 16px; }
+
+.study-next { width: 100%; max-width: 240px; }
+
+@media (max-width: 800px) {
+  .notes-grid { grid-template-columns: 1fr; }
+  .note-form { position: static; }
+}

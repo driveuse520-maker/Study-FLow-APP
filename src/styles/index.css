@@ -1,0 +1,162 @@
+/* ============================================
+   STUDYFLOW — Design tokens
+   Concept: a late-night study desk. Ink-dark
+   surfaces, a warm desk-lamp amber for focus/
+   active states, a cool teal for completion/
+   success. Mono type stands in for the ticking
+   digits of a clock; Space Grotesk carries the
+   personality of headers; Inter reads quietly.
+   ============================================ */
+:root {
+  --bg: #0c0e13;
+  --bg-radial: radial-gradient(circle at 20% -10%, #171b26 0%, #0c0e13 55%);
+  --surface: #14171f;
+  --surface-2: #1b1f2a;
+  --surface-3: #232837;
+  --border: #262b38;
+  --border-soft: #1e222d;
+
+  --text: #eceef3;
+  --text-dim: #8b8fa3;
+  --text-faint: #565b6e;
+
+  --amber: #ffb454;
+  --amber-dim: #7a5a2c;
+  --amber-glow: rgba(255, 180, 84, 0.35);
+
+  --teal: #5eead4;
+  --teal-dim: #1f4a44;
+
+  --danger: #ff6b6b;
+  --danger-dim: #4a2323;
+
+  --success: #6bcb77;
+
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 999px;
+
+  --shadow-card: 0 1px 0 rgba(255,255,255,0.03) inset, 0 20px 40px -20px rgba(0,0,0,0.6);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg-radial);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--amber-glow); color: #fff; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 999px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--border); }
+
+h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; letter-spacing: -0.02em; }
+p { margin: 0; }
+
+button { font-family: inherit; }
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.mono { font-family: var(--font-mono); }
+
+.glass-card {
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.15s var(--ease), background 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+.btn:hover { transform: translateY(-1px); border-color: var(--amber-dim); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary {
+  background: linear-gradient(180deg, #ffc478, var(--amber));
+  color: #201200;
+  border: none;
+}
+.btn-primary:hover { filter: brightness(1.05); }
+
+.btn-danger {
+  background: var(--danger-dim);
+  color: #ffb3b3;
+  border-color: #5c2c2c;
+}
+
+.btn-icon {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: var(--radius-full);
+}
+
+input[type="text"], input[type="date"], input[type="time"], input[type="email"],
+input[type="password"], input[type="number"], textarea, select {
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  width: 100%;
+  transition: border-color 0.15s var(--ease);
+}
+input::placeholder, textarea::placeholder { color: var(--text-faint); }
+input:focus, textarea:focus, select:focus {
+  border-color: var(--amber-dim);
+  outline: none;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.pill-amber { background: rgba(255,180,84,0.12); color: var(--amber); }
+.pill-teal { background: rgba(94,234,212,0.12); color: var(--teal); }
+.pill-danger { background: rgba(255,107,107,0.12); color: var(--danger); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
